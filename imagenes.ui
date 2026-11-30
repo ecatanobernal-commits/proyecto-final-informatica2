@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1350</width>
+    <height>780</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>BioMed Studio - Análisis de Imágenes</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">#centralwidget {
+    background-color: #F4F8FB;
+}
+
+#campo_grafico {
+    background-color: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 8px;
+}
+
+#etiqueta_usuario {
+    background-color: #E6F2FA;
+    color: #083358;
+    border: 1px solid #B0C4D8;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-weight: bold;
+}
+
+QTabWidget::pane {
+    border: 1px solid #B0C4D8;
+    background-color: #FFFFFF;
+    border-radius: 6px;
+}
+
+QTabBar::tab {
+    background-color: #DCECF7;
+    color: #083358;
+    padding: 8px 18px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    font-weight: bold;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background: #083358;
+    color: #FFFFFF;
+}
+
+QGroupBox {
+    border: 1px solid #083358;
+    border-radius: 6px;
+    margin-top: 10px;
+    padding-top: 8px;
+    font-weight: bold;
+    color: #083358;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+}
+
+QPushButton {
+    background-color: #083358;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #00A8E8;
+}
+
+QPushButton:pressed {
+    background-color: #05223B;
+}
+
+#boton_salir {
+    background-color: #FFFFFF;
+    color: #083358;
+    border: 1.5px solid #083358;
+}
+
+#boton_salir:hover {
+    background-color: #E6F2FA;
+    border: 1.5px solid #00A8E8;
+}
+
+QComboBox, QSpinBox, QTextEdit {
+    background-color: #FFFFFF;
+    color: #083358;
+    border: 1px solid #B0C4D8;
+    border-radius: 5px;
+    padding: 3px 6px;
+}
+
+QComboBox:focus, QSpinBox:focus, QTextEdit:focus {
+    border: 1.5px solid #00A8E8;
+}
+
+QCheckBox {
+    color: #083358;
+    font-weight: bold;
+}</string>
+   </property>
+   <widget class="QLabel" name="etiqueta_usuario">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>10</y>
+      <width>420</width>
+      <height>50</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Usuario</string>
+    </property>
+    <property name="wordWrap">
+     <bool>true</bool>
+    </property>
+   </widget>
+   <widget class="QWidget" name="campo_grafico" native="true">
+    <property name="geometry">
+     <rect>
+      <x>440</x>
+      <y>10</y>
+      <width>900</width>
+      <height>720</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: white;</string>
+    </property>
+   </widget>
+   <widget class="QGroupBox" name="groupBox">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>65</y>
+      <width>420</width>
+      <height>200</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>Estudio</string>
+    </property>
+    <widget class="QPushButton" name="boton_cargar">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>25</y>
+       <width>195</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Cargar carpeta DICOM</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="combo_estudios">
+     <property name="geometry">
+      <rect>
+       <x>215</x>
+       <y>25</y>
+       <width>195</width>
+       <height>30</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QTableWidget" name="tabla_info">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>60</y>
+       <width>400</width>
+       <height>130</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_2">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>270</y>
+      <width>420</width>
+      <height>95</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>Plano y corte</string>
+    </property>
+    <widget class="QRadioButton" name="radio_transversal">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>25</y>
+       <width>125</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Transversal</string>
+     </property>
+    </widget>
+    <widget class="QRadioButton" name="radio_coronal">
+     <property name="geometry">
+      <rect>
+       <x>145</x>
+       <y>25</y>
+       <width>125</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Coronal</string>
+     </property>
+    </widget>
+    <widget class="QRadioButton" name="radio_sagital">
+     <property name="geometry">
+      <rect>
+       <x>280</x>
+       <y>25</y>
+       <width>125</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Sagital</string>
+     </property>
+    </widget>
+    <widget class="QScrollBar" name="scroll_corte">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>60</y>
+       <width>300</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+    </widget>
+    <widget class="QLabel" name="etiqueta_corte">
+     <property name="geometry">
+      <rect>
+       <x>320</x>
+       <y>58</y>
+       <width>90</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Corte</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_3">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>370</y>
+      <width>420</width>
+      <height>90</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>Rotación</string>
+    </property>
+    <widget class="QDial" name="dial_angulo">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>20</y>
+       <width>65</width>
+       <height>65</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QLabel" name="etiqueta_angulo">
+     <property name="geometry">
+      <rect>
+       <x>90</x>
+       <y>40</y>
+       <width>200</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Ángulo: 0°</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_4">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>465</y>
+      <width>420</width>
+      <height>185</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>Procesamiento</string>
+    </property>
+    <widget class="QPushButton" name="boton_original">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>25</y>
+       <width>125</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Original</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="boton_ecualizar">
+     <property name="geometry">
+      <rect>
+       <x>145</x>
+       <y>25</y>
+       <width>125</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Ecualizar</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="boton_binarizar">
+     <property name="geometry">
+      <rect>
+       <x>280</x>
+       <y>25</y>
+       <width>130</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Binarizar</string>
+     </property>
+    </widget>
+    <widget class="QDial" name="dial_umbral">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>65</y>
+       <width>65</width>
+       <height>65</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QDial" name="dial_kernel">
+     <property name="geometry">
+      <rect>
+       <x>205</x>
+       <y>65</y>
+       <width>65</width>
+       <height>65</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QLabel" name="etiqueta_umbral">
+     <property name="geometry">
+      <rect>
+       <x>85</x>
+       <y>85</y>
+       <width>110</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Umbral</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="etiqueta_kernel">
+     <property name="geometry">
+      <rect>
+       <x>280</x>
+       <y>85</y>
+       <width>130</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Kernel</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>145</y>
+       <width>45</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Tipo:</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="combo_tipo">
+     <property name="geometry">
+      <rect>
+       <x>60</x>
+       <y>143</y>
+       <width>350</width>
+       <height>28</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QPushButton" name="boton_guardar">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>660</y>
+      <width>135</width>
+      <height>35</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Guardar imagen</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="boton_historial">
+    <property name="geometry">
+     <rect>
+      <x>150</x>
+      <y>660</y>
+      <width>135</width>
+      <height>35</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Historial</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="boton_salir">
+    <property name="geometry">
+     <rect>
+      <x>290</x>
+      <y>660</y>
+      <width>140</width>
+      <height>35</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Cerrar sesión</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1350</width>
+     <height>21</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
